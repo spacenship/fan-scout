@@ -1,0 +1,140 @@
+# fan-scout watchlist — 내가 자주 보는 계정·갤러리·검색어를 등록해 두는 파일
+#
+# 이 파일은 예시입니다. `python scripts/scout.py init` 을 실행하면
+# ~/.fan-scout/watchlist.toml 로 복사되고, 그 사본을 고쳐 쓰면 됩니다.
+# (스킬 폴더 밖에 있으니 스킬을 업데이트해도 내 목록은 그대로 남습니다.)
+#
+# 비밀번호는 어디에도 적지 않습니다. 로그인이 필요한 곳(X 검색 등)은
+# 브라우저에서 사용자가 직접 로그인해 두고, 스킬은 읽기만 합니다.
+#
+# [[source]] 항목
+#   platform  youtube | dcinside | news | naver | rss | web          ← 스크립트로 바로 수집
+#             x | instagram | threads | tiktok | weverse | berriz    ← 브라우저 확인 목록으로 나옴
+#   id        핸들(@ 없이) · 채널(@handle/UC…) · 갤러리 id · 검색어 · URL
+#   label     보고서에 보일 이름
+#   tier      official(공식) | press(언론·플랫폼) | fan(팬 총공팀·운영진) | community(커뮤니티)
+#   tags      자유 태그. sweep --tag 로 골라 볼 때 씀
+#   keywords  dcinside: 이 검색어로 찾은 글만 (없으면 최신 글 전체)
+#   kind      dcinside: mgallery | board | mini (생략하면 자동)
+#   link_pattern  web: 이 정규식에 맞는 새 링크가 생기면 새 소식으로 봄
+#   browser   web: true 면 브라우저로만 읽히는 페이지(SPA)
+#   naver_kinds  naver: ["news", "blog", "cafearticle"] 중 고르기 (API 키 필요)
+#   note      나중의 나를 위한 메모 (확인 요령 등)
+#   enabled   false 면 잠시 끄기
+
+[profile]
+name = "RESCENE (예시)"
+fandom = "리마인"
+keywords = ["리센느", "RESCENE"]
+members = ["원이", "리브", "미나미", "메이", "제나"]
+# 브라우저 확인 목록에 X 최신순 검색 링크로 나옵니다 (X 검색은 로그인 필요)
+x_search = ["리센느", "RESCENE"]
+
+# ── 공식 ─────────────────────────────────────────────
+
+[[source]]
+platform = "x"
+id = "RESCENEofficial"
+label = "리센느 공식 X"
+tier = "official"
+tags = ["artist"]
+note = "생일 라이브 공지는 당일 ~2시간 전 이 계정에만 올라옴"
+
+[[source]]
+platform = "instagram"
+id = "rescene_official"
+label = "리센느 공식 인스타"
+tier = "official"
+tags = ["artist"]
+
+[[source]]
+platform = "youtube"
+id = "@RESCENE_official"
+label = "RESCENE 유튜브"
+tier = "official"
+tags = ["artist"]
+
+[[source]]
+platform = "web"
+id = "https://artist.mnetplus.world/main/stg/rescene-official/contents"
+label = "Mnet Plus 아티스트 공지"
+tier = "official"
+tags = ["artist", "fansign"]
+browser = true
+note = "NOTICE 글 제목이 '… - YYMMDD 판매처' 형식 (팬사인회)"
+
+[[source]]
+platform = "x"
+id = "mnetplus"
+label = "Mnet Plus X"
+tier = "official"
+tags = ["platform"]
+
+# ── 방송·브랜드 ───────────────────────────────────────
+
+[[source]]
+platform = "x"
+id = "kpop_sbs"
+label = "SBS KPOP X (인기가요)"
+tier = "press"
+tags = ["broadcast"]
+
+[[source]]
+platform = "youtube"
+id = "@SBSKPOP"
+label = "SBS KPOP 유튜브"
+tier = "press"
+tags = ["broadcast"]
+
+[[source]]
+platform = "instagram"
+id = "hangout_with_yoo"
+label = "놀면 뭐하니 인스타"
+tier = "press"
+tags = ["broadcast"]
+
+# ── 팬 총공팀·판매처 ──────────────────────────────────
+
+[[source]]
+platform = "x"
+id = "ResceneStream"
+label = "음총팀 X"
+tier = "fan"
+tags = ["vote", "streaming"]
+note = "글을 자주 수정함 → /status/<id>/history 로 최신판 확인"
+
+[[source]]
+platform = "x"
+id = "Withmuu_twt"
+label = "위드뮤 X (팬사인회 응모)"
+tier = "official"
+tags = ["fansign", "shop"]
+
+# ── 커뮤니티 ─────────────────────────────────────────
+
+[[source]]
+platform = "dcinside"
+id = "rescene1"
+label = "디시 리센느 갤 — 공지·총공·생카"
+tier = "community"
+tags = ["community"]
+keywords = ["음총팀", "생카 추가"]
+kind = "mgallery"
+note = "공식 이미지·음총팀 공지 재게시가 많음. 원문(X·기사)을 찾아 확인할 것"
+
+# ── 뉴스 ─────────────────────────────────────────────
+
+[[source]]
+platform = "news"
+id = "리센느"
+label = "뉴스: 리센느"
+tier = "press"
+tags = ["news"]
+
+# 네이버 검색 API 키를 등록했다면 주석을 풀어 쓰세요 (scout.py keys 참고)
+# [[source]]
+# platform = "naver"
+# id = "리센느"
+# label = "네이버: 리센느 (뉴스·블로그·카페 제목)"
+# tier = "community"
+# naver_kinds = ["news", "blog", "cafearticle"]
